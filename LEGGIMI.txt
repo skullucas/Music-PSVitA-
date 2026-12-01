@@ -1,0 +1,44 @@
+MIA MUSICA PER PS VITA - progetto da compilare in VPK
+
+IMPORTANTE: questo zip NON contiene il file .vpk gia' pronto. Il VPK va compilato con
+VitaSDK (qui non era disponibile). Il progetto e' pronto: bastano due minuti.
+Non e' stato compilato ne' provato su una Vita vera: alla prima prova potrebbe servire
+una correzione.
+
+--- OPZIONE A: da telefono, con GitHub (gratis) ---
+1. Crea un account su github.com e un nuovo repository (anche privato).
+2. "Add file" > "Upload files": carica TUTTI i file di questo zip che stanno nella
+   cartella principale (main.c, CMakeLists.txt, build.sh, template.xml, font_s.bin,
+   font_l.bin, icon0.png, bg0.png, startup.png).
+3. "Add file" > "Create new file". Come nome scrivi:  .github/workflows/build.yml
+   Incolla dentro il contenuto del file build.yml di questo zip. Poi "Commit".
+4. Vai nella scheda "Actions": parte da solo "Compila VPK" (2-5 minuti).
+5. Apri l'esecuzione completata, in fondo "Artifacts" > "MiaMusica-vpk": scarichi uno zip
+   che contiene MiaMusica.vpk.
+
+--- OPZIONE B: da PC con Docker ---
+  docker run --rm -v "$PWD:/w" -w /w vitasdk/vitasdk sh build.sh
+Il file risultante e' build/MiaMusica.vpk
+
+--- Installazione sulla Vita ---
+1. Copia MiaMusica.vpk sulla Vita (VitaShell: modalita' USB o FTP) in ux0:data/
+2. Apri VitaShell, entra in ux0:data/, premi X sul file e conferma l'installazione.
+3. In HENkaku Settings attiva "Enable unsafe homebrew" (serve per leggere ux0:music).
+4. Copia la tua musica in ux0:music (anche in sottocartelle).
+
+--- Comandi ---
+Su/Giu       scegli il brano
+X            play / pausa
+L / R        brano precedente / successivo
+Quadrato     casuale
+Triangolo    ripeti (no / tutto / uno)
+Sinistra/Destra  volume
+Start        esci
+
+--- Limiti ---
+- Formati: MP3, FLAC, WAV, OGG. Niente M4A.
+- Titoli = nome del file (niente tag ne' copertine).
+- Niente YouTube/SoundCloud (la Vita non ha il lettore adatto).
+- La durata degli MP3 non e' mostrata (solo il tempo trascorso).
+- Se la Vita va in standby per inattivita' la musica si ferma: disattiva il
+  risparmio energetico nelle impostazioni di sistema.
