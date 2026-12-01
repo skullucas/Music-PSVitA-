@@ -1,2 +1,2 @@
 # Music-PSVitA-
-offline music app v1.0
+offline music app for psvita v1.0
